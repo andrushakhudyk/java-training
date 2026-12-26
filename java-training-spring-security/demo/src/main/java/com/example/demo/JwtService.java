@@ -12,13 +12,10 @@ import java.util.Map;
 @Service
 public class JwtService {
 
-    // Секретная строка длиной не менее 32 символов (256 бит)
     private final String SECRET_STRING = "SuperSecretKeyForJWTTokenGeneration32BytesLong!";
     
-    // Генерируем безопасный SecretKey на основе байтов нашей строки
     private final SecretKey key = Keys.hmacShaKeyFor(SECRET_STRING.getBytes());
 
-    // Время жизни токена (например, 1 час в миллисекундах)
     private final long EXPIRATION_TIME = 3600000; 
 
     public String generateToken(String username, Map<String, Object> extraClaims) {
@@ -30,14 +27,14 @@ public class JwtService {
                 .subject(username)
                 .issuedAt(now)
                 .expiration(expiryDate)
-                .signWith(key) // Используем наш валидный SecretKey
+                .signWith(key)
                 .compact();
     }
 
     public Claims extractAllClaims(String token) {
         try {
             return Jwts.parser()
-                    .verifyWith(key) // Используем тот же SecretKey для проверки
+                    .verifyWith(key)
                     .build()
                     .parseSignedClaims(token)
                     .getPayload();

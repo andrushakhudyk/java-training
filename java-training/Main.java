@@ -121,6 +121,7 @@ public class Main {
             if (user.getMail().equals(mail)) {
                 iterator.remove();
                 System.out.println("User deleted.");
+                System.out.println("sanya pidor");
                 return;
             }
         }

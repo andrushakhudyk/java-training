@@ -20,13 +20,11 @@ public class JwtDemoApp {
 
     @PostConstruct
     public void initData() {
-        // Проверяем, если админа еще нет в базе, то создаем его
         if (userRepository.findByUsername("admin").isEmpty()) {
             User admin = new User("admin", "admin123", "ADMIN");
             userRepository.save(admin);
         }
 
-        // Проверяем, если обычного юзера еще нет, создаем его
         if (userRepository.findByUsername("user").isEmpty()) {
             User user = new User("user", "user123", "USER");
             userRepository.save(user);
